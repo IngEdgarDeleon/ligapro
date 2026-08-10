@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#16a34a" />
+  <meta name="description" content="Organiza tu torneo deportivo y sigue la tabla de posiciones en tiempo real." />
+  <title>LigaPro — Gestor de torneos deportivos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">🏆</span>
+        <div>
+          <h1>LigaPro</h1>
+          <p class="tagline">Organiza tu torneo, sigue la tabla</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navegación por pestañas -->
+    <nav class="tabs">
+      <button class="tab activo" data-tab="tabla">📊 Tabla</button>
+      <button class="tab" data-tab="partido">⚽ Partido</button>
+      <button class="tab" data-tab="equipos">👕 Equipos</button>
+    </nav>
+
+    <!-- TAB: Tabla de posiciones -->
+    <section class="vista activa" id="vista-tabla">
+      <div class="card">
+        <h2>Tabla de posiciones</h2>
+        <div class="tabla-scroll">
+          <table class="posiciones" id="tabla-posiciones">
+            <thead>
+              <tr>
+                <th>#</th><th class="izq">Equipo</th><th>PJ</th><th>PG</th><th>PE</th><th>PP</th><th>DIF</th><th>PTS</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-body"></tbody>
+          </table>
+        </div>
+        <p id="tabla-vacia" class="vacio" hidden>Agrega equipos y registra partidos para ver la tabla. 🏁</p>
+      </div>
+
+      <div class="card">
+        <h2>Últimos partidos</h2>
+        <div id="lista-resultados" class="resultados"></div>
+        <p id="sin-partidos" class="vacio" hidden>Todavía no hay partidos registrados.</p>
+      </div>
+    </section>
+
+    <!-- TAB: Registrar partido -->
+    <section class="vista" id="vista-partido">
+      <div class="card">
+        <h2>Registrar resultado</h2>
+        <form id="form-partido">
+          <div class="marcador">
+            <div class="lado">
+              <label>Local</label>
+              <select id="local" required></select>
+              <input type="number" id="goles-local" min="0" max="99" value="0" />
+            </div>
+            <span class="vs">VS</span>
+            <div class="lado">
+              <label>Visitante</label>
+              <select id="visitante" required></select>
+              <input type="number" id="goles-visitante" min="0" max="99" value="0" />
+            </div>
+          </div>
+          <button type="submit">Guardar resultado</button>
+        </form>
+        <p class="ayuda">Necesitas al menos 2 equipos registrados.</p>
+      </div>
+
+      <div class="card">
+        <h2>Partidos jugados</h2>
+        <div id="lista-partidos" class="resultados"></div>
+        <p id="sin-partidos2" class="vacio" hidden>Todavía no hay partidos registrados.</p>
+      </div>
+    </section>
+
+    <!-- TAB: Equipos -->
+    <section class="vista" id="vista-equipos">
+      <div class="card">
+        <h2>Agregar equipo</h2>
+        <form id="form-equipo">
+          <div class="row">
+            <input type="text" id="nombre-equipo" placeholder="Nombre del equipo" maxlength="30" required />
+            <button type="submit">Agregar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Equipos del torneo</h2>
+        <div id="lista-equipos" class="equipos"></div>
+        <p id="sin-equipos" class="vacio" hidden>Aún no has agregado equipos. 👕</p>
+      </div>
+    </section>
+
+    <p class="deploy-nota">⚡ Desplegado en Vercel</p>
+    <footer class="pie">
+      <p>LigaPro · Proyecto de Cristian Raul Alcides Nelson · 24-MISN-2-035</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
